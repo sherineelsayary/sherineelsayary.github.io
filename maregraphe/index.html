@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte des marégraphes</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+</head>
+<body>
+
+    <header>
+        <h1>Les marées des côtes de France</h1>
+    </header>
+
+    <div id="conteneur-principal">
+
+            <div id="map"></div>
+
+            <div id="conteneur-graph">
+                <button id="fermer">✕</button> <!-- le bouton de fermeture -->
+                <div id="infos"></div>
+                <div id="message"></div>
+                <div id="cadre-graph">
+                    <canvas id="graph"></canvas>
+                </div>
+        </div>
+    </div>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="">
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>   
+
+        <script 
+            src="maregraphes.js">
+        </script>
+
+
+    <footer>
+    Auteur : Sherine Elsayary, 2026 <br>
+    Source : SHOM / REFMAR
+    </footer>
+
+
+    </body>
+</html>

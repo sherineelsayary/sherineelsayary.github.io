@@ -29,3 +29,8 @@ footer {
     opacity: 0.6;
 }
 
+.outils {
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.6;         
+}

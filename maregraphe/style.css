@@ -1,0 +1,115 @@
+:root {
+    --couleur-titre: #1F3A5F;       
+    --couleur-secondaire: #8A7355;
+    --couleur-filet: #8A7355;      
+}
+
+header, #conteneur-principal, footer {
+    width: 90%;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--couleur-filet);
+    padding: 16px 0 10px;
+    margin-bottom: 16px;
+}
+
+
+header h1 {
+    margin: 0;
+    color: var(--couleur-titre);
+}
+
+header p {
+    margin: 0;
+    font-style: italic;
+    color: var(--couleur-secondaire);
+}
+
+footer {
+    border-top: 1px solid var(--couleur-filet);
+    margin-top: 16px;
+    padding: 8px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--couleur-secondaire);
+}
+
+body {
+  font-family: "Mukta Malar", sans-serif;
+  margin: 0;
+  height: 100vh;
+  flex-direction: column;
+  display: flex;
+background: linear-gradient(to bottom, #ffffff, #f0f7ff );
+}
+
+
+
+#conteneur-principal {
+    display: flex;
+    gap: 0;
+    transition: gap 0.8s; /* l'écart s'anime aussi */
+    flex: 1;
+    min-height: 0;
+}
+
+/* La boîte parente quand elle porte la classe "ouvert" */
+#conteneur-principal.ouvert {
+    gap: 5%;
+}
+
+/* état normal : panneau fermé*/
+#map {
+    width: 100%; 
+    transition: width 0.8s;
+
+}
+
+.ouvert #map {
+    width: 40%;  /* la carte se réduit */
+}
+
+#conteneur-graph {
+    display: flex;             
+    flex-direction: column;     
+    width: 0;                 
+    overflow: hidden;          
+    position: relative;       
+    transition: width 0.8s;  
+    position: relative;           
+}
+
+.ouvert #conteneur-graph {
+    width: 55%;                
+}
+
+#fermer {
+    align-self: flex-end;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer; /* curseur en forme de main au survol */
+}
+
+
+#cadre-graph {
+    flex: 1;
+    position: relative;
+    min-height: 0;
+}
+
+#message {
+    position: absolute;           
+    top: 50%;                       
+    left: 50%;                    
+    transform: translate(-50%, -50%); 
+    width: 80%;
+    text-align: center;
+    font-style: italic;
+    color: #666;
+}
