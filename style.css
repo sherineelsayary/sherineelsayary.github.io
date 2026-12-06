@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+    background: #2d2125;
+    color: white;
+}
+
+header,
+main,
+footer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.projet {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.projet a {
+    color: #bf374d;
+}
+
+footer {
+    font-size: 12px;
+    opacity: 0.6;
+}
+

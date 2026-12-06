@@ -1,0 +1,47 @@
+body {
+  margin: 0; /* les navigateurs ajoutent par défaut une petite marge (8 px) autour du body. Cette ligne la supprime, pour que la page utilise tout l'espace sans bande blanche sur les bords.*/
+  min-height: 100vh; /*le body fait au moins toute la hauteur de la fenêtre*/
+  display: flex; /*le body range ses enfants (ici le canvas) avec flexbox. Active les 2 lignes suivantes*/
+  justify-content: center; /* centre les enfants HORIZONTALEMENT */
+  align-items: center; /* centre les enfants VERTIVALEMENT */
+  background: #1d233d;
+}
+
+#bulle {
+  position: absolute; /* sort l'élément du flux normal de la page. Il ne pousse pas les autres éléments et se place où on lui dit, avec top, left… */
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%); /*décale la bulle de la moitié de sa propre largeur vers la gauche, pour que ce soit son centre qui soit au milieu*/
+  background: rgba(0, 0, 0, 0.85);   /* noir à 85 % d'opacité */
+  color: white;
+  padding: 15px 30px; /* marge intérieure : 15 px en haut/bas, 30 px à gauche/droite */
+  border-radius: 5px;  /* coins arrondis */
+  text-align: center;
+  max-width: 400px;  /* les longues listes de lieux passent à la ligne */
+  font-family: Arial, sans-serif;
+  display: none;  /*la bulle est cachée au départ.*/
+}
+
+
+#bulle-titre {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+#bulle-lieux {
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+#source {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: right;
+}
