@@ -1,8 +1,21 @@
+:root {
+    --fond: #2d2125;
+    --vin: #7f2035;
+    --mauve: #c477ac;
+    --rose: #eab5c6;
+    --texte: #fdf0f2;
+}
+
 body {
     margin: 0;
     font-family: "Montserrat", sans-serif;
-    background: #2d2125;
-    color: white;
+    line-height: 1.6;
+    color: var(--texte);
+    background:
+        radial-gradient(ellipse 450px 80% at 0 30%, rgba(127, 32, 53, 0.3), transparent),
+        var(--fond);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 header,
@@ -13,28 +26,73 @@ footer {
     padding: 30px 20px;
 }
 
+/* Titres */
+h1 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+h1 .prenom { font-weight: 300; }
+h1 .nom {
+    display: block;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+header h2 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-top: 0;
+}
+
+/* Cartes projets */
 .projet {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(196, 119, 172, 0.25);
     border-radius: 4px;
     padding: 20px;
     margin-bottom: 20px;
+    transition: border-color 0.2s;
+}
+.projet:hover {
+    border-color: var(--mauve);
+}
+
+.projet h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
 }
 
 .projet a {
-    color: #bf374d;
+    color: var(--rose);
+}
+.projet a:hover {
+    text-decoration: underline;
+}
+
+.projet img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+/* Petits textes */
+.outils {
+    font-size: 11px;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mauve);
+}
+
+.petit-texte {
+    font-size: 12px;
 }
 
 footer {
     font-size: 12px;
     opacity: 0.6;
-}
-
-.outils {
-  font-size: 13px;
-  font-style: italic;
-  opacity: 0.6;         
-}
-
-.petit-texte {
-    font-size: 12px;
 }
