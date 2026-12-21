@@ -148,7 +148,8 @@ Promise.all([
 
 
     // la rotation
-    const sensitivity = 10; //la vitesse
+    const sensitivity = 10;        // vitesse de la rotation automatique
+    const sensibiliteDrag = 50;    // vitesse du glissement à la souris
 
     // détection de l'interaction "glisser" avec l'utilisateur
     let isDragging = false;
@@ -158,11 +159,10 @@ Promise.all([
         .on("start", () => { isDragging = true; }) // clic de l'utilisateur
         .on("drag", (event) => {
             const rotate = projection.rotate();
-            const k = sensitivity / projection.scale(); // nombre de degrés dont le globe tourne. C'est la vitesse divisé par le rayon du globe en pixels (~200/300)
-            // la division permet de garder la meme vitesse, quel que soit la taille du globe
+            const k = sensibiliteDrag / projection.scale();
             projection.rotate([
-                rotate[0] + event.dx * k, //converti ds pixels de souris en degrés de rotation.
-                rotate[1] - event.dy * k
+                rotate[0] + event.dx * k,
+                Math.max(-90, Math.min(90, rotate[1] - event.dy * k)) // empêche de retourner le globe
             ]);
         })
         .on("end", () => { isDragging = false }) // laché du  clic que l'utilisateur
