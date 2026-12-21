@@ -4,6 +4,11 @@
     const conteneurPrincipal = document.getElementById('conteneur-principal');
     const boutonfermer = document.getElementById('fermer');
     const divCarte = document.getElementById('map');   // la boîte HTML de la carte
+
+    // Police et couleur par défaut de tous les graphiques
+    Chart.defaults.font.family = '"Mukta Malar", sans-serif';
+    Chart.defaults.color = '#555';
+
     let graphique = null;
 
     var map = L.map('map').setView([46.5397, 2.4303], 5);
@@ -17,11 +22,11 @@
         imperial: false // enleve les miles
     }).addTo(map);
 
-    const iconeMaregraphe  = new L.Icon({
-        iconUrl: 'logo_mare2.png',
-        iconSize: [58, 80],
-        iconAnchor: [25, 60],
-        popupAnchor: [5, -50]
+    const iconeMaregraphe = new L.Icon({
+        iconUrl: 'logo_mare.png',
+        iconSize: [18, 19],    
+        iconAnchor: [19, 20],    
+        tooltipAnchor: [0, -20]  
     });
 
 
@@ -41,14 +46,14 @@
     }
 
     // Fonction qui affiche le graphique d'une station, à partir de son id
-    function afficherGraphique(id, ville, ) {
+    function afficherGraphique(id, ville) {
 
         // Ouvrir le panneau, et prévenir la carte qu'elle a changé de taille
         conteneurPrincipal.classList.add('ouvert');
 
         // Effacer la station précédente et prévenir que les données arrivent
         if (graphique) {
-            if (graphique.destroy());
+            graphique.destroy();
             graphique = null;
         }
         infos.innerHTML = '';
@@ -73,7 +78,7 @@
                 const mesures = reponse.data;
 
                 // S'il n'y a aucune mesure : effacer l'ancien graphique, prévenir et s'arrêter
-                if (mesures.length === 0 ) {
+                if (mesures.length === 0) {
                     if (graphique) {
                         graphique.destroy();
                         graphique = null;
@@ -88,7 +93,7 @@
                 const toutesHauteurs = mesures.map(m => m.value);
                 const toutesHeures = mesures.map(m => m.timestamp.slice(11,16));
 
-                 // la dernière hauteur et son heure
+                // la dernière hauteur et son heure
                 const n = toutesHauteurs.length; // nbr de mesures
                 const derniere = toutesHauteurs[n - 1]; // la dernière hauteur
                 const heureDerniere = toutesHeures[n - 1];
@@ -102,17 +107,17 @@
                     tendance = 'descendante ↘';
                 }
 
-                //le maximum, le minimum et leurs heures 
+                //le maximum, le minimum et leurs heures
                 const maxi = Math.max(...toutesHauteurs);
                 const mini = Math.min(...toutesHauteurs);
                 const heureMaxi = toutesHeures[toutesHauteurs.indexOf(maxi)];
                 const heureMini = toutesHeures[toutesHauteurs.indexOf(mini)];
 
-                //le marnage 
+                //le marnage
                 const marnage = maxi - mini;
 
                 // affichage dans le panneau
-                infos.innerHTML = 
+                infos.innerHTML =
                 '<h2>' + ville + '</h2>'
                 + '<b>Dernière hauteur :</b> '+ derniere.toFixed(2) + ' m à '+ heureDerniere + ' UTC (' + tendance + ') <br>'
                 + '<b>Maximum (des 24 dernières heures) : </b>' + maxi.toFixed(2) + ' m à ' + heureMaxi + ' UTC<br>'
@@ -123,7 +128,7 @@
                 const mesuresAllegees = mesures.filter((m, i) => i % 10 === 0);
                 const hauteurs = mesuresAllegees.map(m => m.value);
                 const heures = mesuresAllegees.map(m => m.timestamp.slice(11, 16));
-                 
+
 
                 if (graphique) {
                     graphique.destroy();
@@ -132,45 +137,47 @@
                 graphique = new Chart(zone, {
                     type: 'line',
                     data: {
-                        labels: heures,
+                        labels: heures,                              // l'axe horizontal : les heures
                         datasets: [{
-                            label: 'Hauteur d\'eau (m)',
-                            data: hauteurs,
-                             fill: true,                                  // remplir sous la courbe
-                            backgroundColor: 'rgba(11, 79, 108, 0.2)'   
+                            data: hauteurs,                          // la courbe : les hauteurs d'eau
+                            borderColor: '#1F3A5F',                  // couleur de la ligne (bleu marine)
+                            borderWidth: 2,                          // épaisseur de la ligne
+                            pointRadius: 0,                          // pas de points ronds sur la courbe
+                            pointHoverRadius: 4,                     // un point n'apparaît qu'au survol
+                            tension: 0.35,                           // lisse la courbe (0 = anguleuse)
+                            fill: true,                              // remplir sous la courbe
+                            backgroundColor: 'rgba(107, 168, 219, 0.25)'   // bleu clair à 25 % d'opacité
                         }]
                     },
                     options: {
                         maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },   // l'infobulle suit la souris, sans viser un point
                         scales: {
                             y: {
-                                beginAtZero: true
+                                title: { display: true, text: 'Hauteur d\'eau (m)' },
+                                grid: { color: 'rgba(0, 0, 0, 0.06)' }   // quadrillage très discret
                             },
                             x: {
-                                ticks: {
-                                    maxTicksLimit: 10
-                                },
-                                title: {
-                                    display: true,
-                                    text: 'Heure (UTC)'
-                                }
+                                grid: { display: false },                // pas de quadrillage vertical
+                                ticks: { maxTicksLimit: 10 },
+                                title: { display: true, text: 'Heure (UTC)' }
                             }
                         },
                         plugins: {
-                            title: {
-                                display: false,
-                                text: 'Marégraphe : ' + ville,
-                                position: 'top',
-                                font: {
-                                    size: 14,
-                                    weight: 'bold'
+                            legend: { display: false },                  // une seule courbe : pas besoin de légende
+                            tooltip: {
+                                callbacks: {
+                                    label: (contexte) => contexte.parsed.y.toFixed(2) + ' m'   // 3.4217 devient "3.42 m"
                                 }
                             }
                         }
                     }
                 })
-            }
-            )
+            })
+            // Si le SHOM ne répond pas (ou répond autre chose que prévu) : on prévient l'utilisateur
+            .catch(() => {
+                message.textContent = 'Impossible de récupérer les données du SHOM pour le moment.';
+            })
     }
 
     // Fermer le panneau au clic sur la croix
@@ -187,14 +194,14 @@
 
     fetch('https://services.data.shom.fr/maregraphie/service/tidegauges')
         .then(response => response.json())        // lire le fichier
-        .then(stations => {   
+        .then(stations => {
         // a. garder seulement les stations en service
         const stationsOK = stations.filter(s => s.state === 'OK');
-        console.log(stationsOK.length);   // pour vérifier         
-        
+        console.log(stationsOK.length);   // pour vérifier
+
         stationsOK.forEach(s => {
             L.marker([s.latitude, s.longitude], {icon: iconeMaregraphe})
-            .bindPopup('<b>' + nomLisible(s.name) + '</b><br>Identifiant SHOM : ' + s.shom_id)
+            .bindTooltip(nomLisible(s.name), { direction: 'top' })   // le nom s'affiche au survol
             .on('click', () => afficherGraphique(s.shom_id, nomLisible(s.name)))
             .addTo(map);
         });

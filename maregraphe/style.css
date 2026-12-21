@@ -67,11 +67,13 @@ background: linear-gradient(to bottom, #ffffff, #f0f7ff );
 #map {
     width: 100%; 
     transition: width 0.8s;
-
+    border: 1px solid rgba(138, 115, 85, 0.35);
+    border-radius: 6px;
+    box-shadow: 0 2px 12px rgba(31, 58, 95, 0.08);
 }
 
 .ouvert #map {
-    width: 40%;  /* la carte se réduit */
+    width: 40%; 
 }
 
 #conteneur-graph {
@@ -112,4 +114,13 @@ background: linear-gradient(to bottom, #ffffff, #f0f7ff );
     text-align: center;
     font-style: italic;
     color: #666;
+}
+
+.retour {
+    font-size: 13px;
+    color: var(--couleur-secondaire); 
+    text-decoration: none;            
+}
+.retour:hover {
+    color: var(--couleur-titre);      
 }

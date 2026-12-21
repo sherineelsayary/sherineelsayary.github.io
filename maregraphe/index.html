@@ -5,25 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carte des marégraphes</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;700&display=swap" rel="stylesheet">
 
 
  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
      crossorigin=""/>
+
+<link rel="icon" type="image/png" href="favicon.png?v=2">
+
 </head>
 <body>
 
-    <header>
+<header>
+    <div>
+        <a href="../" class="retour">← Sommaire</a>
         <h1>Les marées des côtes de France</h1>
-    </header>
+    </div>
+    <p>Cliquez sur un marégraphe pour afficher les 24 dernières heures</p>
+</header>
 
     <div id="conteneur-principal">
 
             <div id="map"></div>
 
             <div id="conteneur-graph">
-                <button id="fermer">✕</button> <!-- le bouton de fermeture -->
+                <button id="fermer" aria-label="Fermer le panneau">✕</button>
                 <div id="infos"></div>
                 <div id="message"></div>
                 <div id="cadre-graph">
