@@ -3,34 +3,29 @@ const message = document.getElementById('message');
 const infos = document.getElementById('infos');
 const conteneurPrincipal = document.getElementById('conteneur-principal');
 const boutonfermer = document.getElementById('fermer');
-const divCarte = document.getElementById('map');   // la boîte HTML de la carte
+const divCarte = document.getElementById('map');  
 
-// Police et couleur par défaut de tous les graphiques
 Chart.defaults.font.family = '"Mukta Malar", sans-serif';
 Chart.defaults.color = '#555';
 
 let graphique = null;
 
-// zone couverte par nos données (sud-ouest, nord-est) : à adapter à ce que tu as découpé
 const limites = L.latLngBounds([36, -20], [54, 25]);
 
 var map = L.map('map', {
-    zoomSnap: 0.25,                 // zooms intermédiaires
+    zoomSnap: 0.25,              
     maxZoom: 9,
-    maxBounds: limites,             // on ne peut pas sortir de la zone
+    maxBounds: limites,           
     maxBoundsViscosity: 1.0
 });
 
-// le zoom minimum se calcule selon la taille de la fenêtre : jamais de bord vide
 map.setMinZoom(map.getBoundsZoom(limites, true));
 window.addEventListener('resize', () => {
     map.setMinZoom(map.getBoundsZoom(limites, true));
 });
 
-// démarrage sur la France métropolitaine
 map.fitBounds([[41, -5.5], [51.5, 10]]);
 
-// Une couleur par tranche de profondeur
 const couleursBandes = {
   '-5000': '#1b4b91', '-4000': '#2a5ba3', '-3000': '#3b76bb', '-2000': '#5189c7',
   '-1000': '#6b9fd3', '-500': '#89b5de', '-200': '#a9c9e9', '-100': '#c3d9f0',
@@ -38,12 +33,11 @@ const couleursBandes = {
 };
 
 Promise.all([
-  fetch('courbes_ok_lisses.geojson').then(r => r.json()),
+  fetch('courbes_ok_lisses_v2.geojson').then(r => r.json()),
   fetch('terres_regroupees.geojson').then(r => r.json()),
   fetch('france.geojson').then(r => r.json())
 ]).then(([bandes, terres, france]) => {
 
-  // 1) Aplats de profondeur (tout en dessous)
   L.geoJSON(bandes, {
     style: f => {
       const c = couleursBandes[f.properties.prof_max] || '#f6fafd';
@@ -51,23 +45,20 @@ Promise.all([
     }
   }).addTo(map);
 
-  // 2) Terres : fond blanc
   L.geoJSON(terres, {
     style: { fillColor: '#ffffff', fillOpacity: 1, stroke: false, className: 'terres-fond' }
   }).addTo(map);
 
-  // 3) Trait de côte, par-dessus
   L.geoJSON(terres, {
     style: { fill: false, color: '#333238', weight: 0.8 }
   }).addTo(map);
 
-  // 4) France : fond avec bande grise interne
   L.geoJSON(france, {
     style: {
       fillColor: '#ffffff',
       fillOpacity: 1,
       stroke: false,
-      className: 'terres-fond'    // la même classe que les terres : elle applique le filtre
+      className: 'terres-fond'   
     }
   }).addTo(map);
 
@@ -161,7 +152,7 @@ function afficherGraphique(id, ville) {
 
 
     // Calculer la période : les 24 dernières heures
-    const maintenant = new Date();                                       // l'instant présent
+    const maintenant = new Date(); // l'instant présent
     const hier = new Date(maintenant.getTime() - 24 * 60 * 60 * 1000);  // 24 heures avant
 
     // Construire l'adresse du SHOM avec l'identifiant et la période
@@ -237,34 +228,34 @@ function afficherGraphique(id, ville) {
             graphique = new Chart(zone, {
                 type: 'line',
                 data: {
-                    labels: heures,                              // l'axe horizontal : les heures
+                    labels: heures,                          
                     datasets: [{
-                        data: hauteurs,                          // la courbe : les hauteurs d'eau
-                        borderColor: '#1F3A5F',                  // couleur de la ligne (bleu marine)
-                        borderWidth: 2,                          // épaisseur de la ligne
-                        pointRadius: 0,                          // pas de points ronds sur la courbe
-                        pointHoverRadius: 4,                     // un point n'apparaît qu'au survol
-                        tension: 0.35,                           // lisse la courbe (0 = anguleuse)
-                        fill: true,                              // remplir sous la courbe
-                        backgroundColor: 'rgba(107, 168, 219, 0.25)'   // bleu clair à 25 % d'opacité
+                        data: hauteurs,                        
+                        borderColor: '#1F3A5F',              
+                        borderWidth: 2,                     
+                        pointRadius: 0,                         
+                        pointHoverRadius: 4,                 
+                        tension: 0.35,                          
+                        fill: true,                           
+                        backgroundColor: 'rgba(107, 168, 219, 0.25)'  
                     }]
                 },
                 options: {
                     maintainAspectRatio: false,
-                    interaction: { mode: 'index', intersect: false },   // l'infobulle suit la souris, sans viser un point
+                    interaction: { mode: 'index', intersect: false },  
                     scales: {
                         y: {
                             title: { display: true, text: 'Hauteur d\'eau (m)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.06)' }   // quadrillage très discret
+                            grid: { color: 'rgba(0, 0, 0, 0.06)' }  
                         },
                         x: {
-                            grid: { display: false },                // pas de quadrillage vertical
+                            grid: { display: false },              
                             ticks: { maxTicksLimit: 10 },
                             title: { display: true, text: 'Heure (UTC)' }
                         }
                     },
                     plugins: {
-                        legend: { display: false },                  // une seule courbe : pas besoin de légende
+                        legend: { display: false },                
                         tooltip: {
                             callbacks: {
                                 label: (contexte) => contexte.parsed.y.toFixed(2) + ' m'   // 3.4217 devient "3.42 m"
@@ -280,12 +271,12 @@ function afficherGraphique(id, ville) {
         })
 }
 
-// Fermer le panneau au clic sur la croix
+// fermer le panneau au clic sur la croix
 boutonfermer.addEventListener('click', () => {
     conteneurPrincipal.classList.remove('ouvert');
 })
 
-// À la fin de l'animation de largeur de la carte, prévenir Leaflet
+// a la fin de l'animation de largeur de la carte, prévenir Leaflet
 divCarte.addEventListener('transitionend', e => {
     if (e.propertyName === 'width') {
         map.invalidateSize();
@@ -306,34 +297,3 @@ fetch('https://services.data.shom.fr/maregraphie/service/tidegauges')
                 .addTo(map);
         });
     });
-
-/* ====== LÉGENDE : à réactiver quand les aplats (bandes.geojson) existeront ======
-   Il faut alors définir couleursBandes AVANT ce bloc, et le coller en dehors du .then(...)
-
-// légende des profondeurs (du moins profond au plus profond)
-const niveaux = [0, -10, -20, -50, -100, -200, -500, -1000, -2000, -3000, -4000, -5000];
-const nombre = (n) => Math.abs(n).toLocaleString('fr-FR');    // 1000 devient "1 000"
-
-const legende = L.control({ position: 'bottomleft' });
-
-legende.onAdd = function () {
-    const div = L.DomUtil.create('div', 'legende');
-    let html = '<div class="legende-titre">Profondeur (m)</div>';
-
-    niveaux.forEach((niveau, i) => {
-        const suivant = niveaux[i + 1];
-        const texte = (suivant === undefined)
-            ? '> ' + nombre(niveau)                       
-            : nombre(niveau) + ' – ' + nombre(suivant);   
-        html += '<div class="legende-ligne">'
-              + '<span class="legende-couleur" style="background:' + couleursBandes[String(niveau)] + '"></span>'
-              + texte
-              + '</div>';
-    });
-
-    div.innerHTML = html;
-    return div;
-};
-
-legende.addTo(map);
-*/
