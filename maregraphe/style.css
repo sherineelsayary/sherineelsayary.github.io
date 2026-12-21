@@ -70,11 +70,18 @@ background: linear-gradient(to bottom, #ffffff, #f0f7ff );
     border: 1px solid rgba(138, 115, 85, 0.35);
     border-radius: 6px;
     box-shadow: 0 2px 12px rgba(31, 58, 95, 0.08);
+    background: #d6e6f3;
 }
 
 .ouvert #map {
     width: 40%; 
 }
+
+.terres-fond {
+    filter: url(#bord-interne);
+}
+
+
 
 #conteneur-graph {
     display: flex;             
@@ -123,4 +130,62 @@ background: linear-gradient(to bottom, #ffffff, #f0f7ff );
 }
 .retour:hover {
     color: var(--couleur-titre);      
+}
+
+.legende {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(138, 115, 85, 0.35);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: "Mukta Malar", sans-serif;
+    font-size: 12px;
+    color: #333;
+}
+.legende-titre {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--couleur-secondaire);
+    margin-bottom: 4px;
+}
+.legende-ligne {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 14px;
+    line-height: 14px;
+}
+.legende-couleur {
+    width: 22px;
+    height: 14px;            /* même hauteur que la ligne : les cases se touchent */
+}
+
+#map { background: #f6fafd; }
+
+.legende {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--couleur-titre);
+  box-shadow: 0 1px 6px rgba(31, 58, 95, 0.15);
+}
+.legende-titre { font-weight: 600; margin-bottom: 6px; }
+.legende-ligne { display: flex; align-items: center; height: 14px; margin-bottom: 2px; }
+.legende-couleur { width: 22px; height: 14px; margin-right: 8px; }
+
+.nom-carte span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    font-family: "Mukta Malar", sans-serif;
+}
+
+.nom-mer span {
+    font-style: italic;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    color: #e8edf1;
 }
