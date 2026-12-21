@@ -108,7 +108,7 @@ const render = (sphere, land, frontieres, fuseaux, path) => { // NOTE : une fonc
 // Promise.all() permet d'attendre le chargement des deux fichiers avant d'exécuter la suite du code
 Promise.all([
     d3.json("https://cdn.jsdelivr.net/npm/world-atlas@1/world/110m.json"),
-    d3.json("./tz_simp_5.json")
+    d3.json("./tz_simp_5_fr.json")
 ]).then(([world, fuseaux]) => {
     console.log(fuseaux)
     const sphere = { type: "Sphere" }
@@ -148,7 +148,7 @@ Promise.all([
 
 
     // la rotation
-    const sensitivity = 30; //la vitesse
+    const sensitivity = 10; //la vitesse
 
     // détection de l'interaction "glisser" avec l'utilisateur
     let isDragging = false;
